@@ -1,6 +1,6 @@
-# Configuration
+# Initialization
 
-When initializing a logger first thing to do is set the log level
+When initializing the button handler 
 
 ```c++
 PROSLogger::Manager::setLevel(PROSLogger::LogLevel::INFO);
