@@ -6,5 +6,5 @@
 pros::Controller master(pros::E_CONTROLLER_MASTER);
 
 PROSLogger::Manager::setLevel(PROSLogger::LogLevel::INFO);
-bmapping::ButtonHandler button_handler(master):
+BMapper::ButtonHandler button_handler(master):
 ```
