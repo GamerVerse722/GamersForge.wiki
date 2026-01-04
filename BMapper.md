@@ -264,16 +264,3 @@ void opcontrol() {
     buttons.start();
 }
 ```
-
----
-
-# Summary
-
-BMapper provides:
-
-* Clean separation of input handling and robot logic
-* Safe, extensible keybind definitions
-* Robust support for modifier-based controls
-* Deterministic button state transitions
-
-This makes it well-suited for complex driver-control schemes in VEX V5 robots using PROS.
