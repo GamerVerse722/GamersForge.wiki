@@ -1,10 +1,12 @@
-To install BMapper run these program in integrated terminal in vex pros
-```
-pros c add-depot BMapper https://raw.githubusercontent.com/GamerVerse722/BMapper/refs/heads/depot/stable.json
-pros c apply BMapper
-```
-Dependency required for logging
-```
-pros c add-depot PROSLogger https://raw.githubusercontent.com/GamerVerse722/PROSLogger/refs/heads/depot/stable.json
-pros c apply PROSLogger
-```
+# 1. Download the latest version of the sync script
+- Go to [script.py](https://github.com/GamerVerse722/GamersForge/blob/main/script.py) and click the download button.
+
+# 2. Place it in your PROS project root
+- The script should be in the same path as your `project.pros` file
+
+# 3. Run the installation script
+- Run the `sync.py` file to install all necessary components and automatically update your code when needed.
+
+  ```console
+  py sync.py
+  ```
