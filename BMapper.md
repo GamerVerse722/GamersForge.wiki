@@ -271,16 +271,18 @@ static BMapper::ButtonHandler buttons(master);
 static pros::Controller master(pros::E_CONTROLLER_MASTER);
 static pros::Motor lift(1);
 
-void up() {
-    lift.move(127);
-}
+namespace lift {
+    void up() {
+        lift.move(127);
+    }
 
-void down() {
-    lift.move(127);
-}
+    void down() {
+        lift.move(127);
+    }
 
-void stop() {
-    lift.move(0);
+    void stop() {
+        lift.move(0);
+    }
 }
 
 void initialize() {
@@ -289,24 +291,24 @@ void initialize() {
     // Lift up
     buttons.bind(pros::E_CONTROLLER_DIGITAL_R1)
         .setCategory("Lift")
-        .onPress(up)
-        .onRelease(stop);
+        .onPress(lift::up)
+        .onRelease(lift::stop);
 
     // Lift Toggle up
     buttons.bind(pros::E_CONTROLLER_DIGITAL_R1, pros::E_CONTROLLER_DIGITAL_A)
         .setCategory("Lift")
-        .onPress(up);
+        .onPress(lift::up);
 
     // Lift down
     buttons.bind(pros::E_CONTROLLER_DIGITAL_R2)
         .setCategory("Lift")
-        .onPress(down)
-        .onRelease(stop);
+        .onPress(lift::down)
+        .onRelease(lift::stop);
 
     // Lift Toggle down
     buttons.bind(pros::E_CONTROLLER_DIGITAL_R2, pros::E_CONTROLLER_DIGITAL_A)
         .setCategory("Lift")
-        .onPress(up);
+        .onPress(lift::down);
 }
 
 void opcontrol() {
