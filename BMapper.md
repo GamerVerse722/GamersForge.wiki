@@ -269,19 +269,19 @@ void opcontrol() {
 ```cpp
 static BMapper::ButtonHandler buttons(master);
 static pros::Controller master(pros::E_CONTROLLER_MASTER);
-static pros::Motor lift(1);
+static pros::Motor lift_motor(1);
 
 namespace lift {
     void up() {
-        lift.move(127);
+        lift_motor.move(127);
     }
 
     void down() {
-        lift.move(127);
+        lift_motor.move(127);
     }
 
     void stop() {
-        lift.move(0);
+        lift_motor.move(0);
     }
 }
 
