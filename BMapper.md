@@ -136,7 +136,7 @@ Clears all registered keybinds and internal tracking data.
 ### Basic Usage
 
 ```cpp
-handler.bind(pros::E_CONTROLLER_DIGITAL_A)
+handler.bind(pros::E_CONTROLLER_DIGITAL_L1)
     .onPress([] {
         // action
     })
@@ -153,9 +153,9 @@ handler.bind(pros::E_CONTROLLER_DIGITAL_A)
 ### Modifier (Action-Key) Binds
 
 ```cpp
-handler.bind(pros::E_CONTROLLER_DIGITAL_A, pros::E_CONTROLLER_DIGITAL_L1)
+handler.bind(pros::E_CONTROLLER_DIGITAL_L1, pros::E_CONTROLLER_DIGITAL_A)
     .onPress([] {
-        // A + L1 pressed
+        // L1 + A pressed
     });
 ```
 
@@ -252,12 +252,12 @@ static pros::Controller master(pros::E_CONTROLLER_MASTER);
 static BMapper::ButtonHandler buttons(master);
 
 void initialize() {
-    buttons.bind(pros::E_CONTROLLER_DIGITAL_A)
+    buttons.bind(pros::E_CONTROLLER_DIGITAL_L1)
         .setCategory("Intake")
         .onPress(startIntake)
         .onRelease(stopIntake);
 
-    buttons.bind(pros::E_CONTROLLER_DIGITAL_A, pros::E_CONTROLLER_DIGITAL_L1)
+    buttons.bind(pros::E_CONTROLLER_DIGITAL_L1, pros::E_CONTROLLER_DIGITAL_A)
         .setCategory("Intake")
         .onPress(reverseIntake);
 }
