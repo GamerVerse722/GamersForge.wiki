@@ -1,6 +1,4 @@
-# BMapper – VEX V5 Controller Button Mapping
-
-## Overview
+# Overview
 
 **BMapper** provides a structured and extensible way to bind controller buttons (and button combinations) to actions. It supports:
 
@@ -17,9 +15,9 @@ The system is composed of two primary components:
 
 ---
 
-## Core Concepts
+# Core Concepts
 
-### Keybind Lifecycle
+## Keybind Lifecycle
 
 Each keybind progresses through three states, evaluated every polling cycle (`ButtonHandler::delay`):
 
@@ -52,7 +50,7 @@ struct keybind_state {
 
 ---
 
-## Keybind Actions
+# Keybind Actions
 
 Each keybind can define up to three callbacks:
 
@@ -75,9 +73,9 @@ struct keybind_actions_s {
 
 ---
 
-## ButtonHandler
+# ButtonHandler
 
-### Purpose
+## Purpose
 
 `ButtonHandler` owns all registered keybinds and runs a polling task that:
 
@@ -85,7 +83,7 @@ struct keybind_actions_s {
 2. Updates keybind state machines
 3. Executes appropriate callbacks
 
-### Construction
+## Construction
 
 ```cpp
 pros::Controller master(pros::E_CONTROLLER_MASTER);
@@ -94,7 +92,7 @@ BMapper::ButtonHandler handler(master);
 
 ---
 
-### Starting and Stopping
+## Starting and Stopping
 
 ```cpp
 handler.start();
@@ -106,7 +104,7 @@ handler.stop();
 
 ---
 
-### Polling Delay
+## Polling Delay
 
 ```cpp
 handler.setDelay(10);   // milliseconds
@@ -117,7 +115,7 @@ This controls how often button states are sampled.
 
 ---
 
-### Resetting State
+## Resetting State
 
 ```cpp
 handler.reset();
@@ -127,13 +125,13 @@ Clears all registered keybinds and internal tracking data.
 
 ---
 
-## KeybindBuilder
+# KeybindBuilder
 
-### Purpose
+## Purpose
 
 `KeybindBuilder` provides a fluent API for defining keybinds. Keybinds are **automatically applied** when the builder is destroyed unless `apply()` is called explicitly.
 
-### Basic Usage
+## Basic Usage
 
 ```cpp
 handler.bind(pros::E_CONTROLLER_DIGITAL_L1)
@@ -150,7 +148,7 @@ handler.bind(pros::E_CONTROLLER_DIGITAL_L1)
 
 ---
 
-### Modifier (Action-Key) Binds
+## Modifier (Action-Key) Binds
 
 ```cpp
 handler.bind(pros::E_CONTROLLER_DIGITAL_L1, pros::E_CONTROLLER_DIGITAL_A)
@@ -164,7 +162,7 @@ handler.bind(pros::E_CONTROLLER_DIGITAL_L1, pros::E_CONTROLLER_DIGITAL_A)
 
 ---
 
-### Categories
+## Categories
 
 Keybinds can be grouped using categories:
 
@@ -180,7 +178,7 @@ Categories are reflected in generated keybind IDs.
 
 ---
 
-### Explicit Apply
+## Explicit Apply
 
 ```cpp
 handler.bind(pros::E_CONTROLLER_DIGITAL_B)
@@ -194,7 +192,7 @@ If `apply()` is not called, the keybind is registered in the destructor.
 
 ---
 
-## Keybind IDs
+# Keybind IDs
 
 Each keybind is assigned a unique ID at registration time:
 
@@ -219,7 +217,7 @@ std::set<std::string> ids = handler.getKeybindIds();
 
 ---
 
-## Execution Model
+# Execution Model
 
 Callbacks are executed via:
 
@@ -237,7 +235,7 @@ void executeAction(
 
 ---
 
-## Internal Behavior Notes
+# Internal Behavior Notes
 
 * Modifier keybinds take priority over normal keybinds
 * Releasing a modifier can trigger a deferred `onPress` for the base key
@@ -245,7 +243,7 @@ void executeAction(
 
 ---
 
-## Recommended Usage Pattern
+# Recommended Usage Pattern
 
 ```cpp
 static pros::Controller master(pros::E_CONTROLLER_MASTER);
@@ -269,7 +267,7 @@ void opcontrol() {
 
 ---
 
-## Summary
+# Summary
 
 BMapper provides:
 
