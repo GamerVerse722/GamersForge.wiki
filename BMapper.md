@@ -201,12 +201,12 @@ Each keybind is assigned a unique ID at registration time:
 * **Single key:**
 
   ```
-  Category/A
+  Category/L1
   ```
 * **Modifier key:**
 
   ```
-  Category/A-L1
+  Category/L1-A
   ```
 
 These IDs are used for logging and introspection.
