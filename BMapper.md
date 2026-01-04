@@ -135,13 +135,13 @@ Clears all registered keybinds and internal tracking data.
 
 ```cpp
 handler.bind(pros::E_CONTROLLER_DIGITAL_L1)
-    .onPress([] {
+    .onPress([]() {
         // action
     })
-    .onHold([] {
+    .onHold([]() {
         // action
     })
-    .onRelease([] {
+    .onRelease([]() {
         // action
     });
 ```
@@ -152,7 +152,7 @@ handler.bind(pros::E_CONTROLLER_DIGITAL_L1)
 
 ```cpp
 handler.bind(pros::E_CONTROLLER_DIGITAL_L1, pros::E_CONTROLLER_DIGITAL_A)
-    .onPress([] {
+    .onPress([]() {
         // L1 + A pressed
     });
 ```
@@ -169,7 +169,7 @@ Keybinds can be grouped using categories:
 ```cpp
 handler.bind(pros::E_CONTROLLER_DIGITAL_X)
     .setCategory("Drive")
-    .onPress([] {
+    .onPress([]() {
         // drive action
     });
 ```
@@ -182,7 +182,7 @@ Categories are reflected in generated keybind IDs.
 
 ```cpp
 handler.bind(pros::E_CONTROLLER_DIGITAL_B)
-    .onPress([] {
+    .onPress([]() {
         // action
     })
     .apply();
@@ -258,6 +258,55 @@ void initialize() {
     buttons.bind(pros::E_CONTROLLER_DIGITAL_L1, pros::E_CONTROLLER_DIGITAL_A)
         .setCategory("Intake")
         .onPress(reverseIntake);
+}
+
+void opcontrol() {
+    buttons.start();
+}
+```
+
+# Example
+```cpp
+static BMapper::ButtonHandler buttons(master);
+static pros::Controller master(pros::E_CONTROLLER_MASTER);
+static pros::Motor lift(1);
+
+void up() {
+    lift.move(127);
+}
+
+void down() {
+    lift.move(127);
+}
+
+void stop() {
+    lift.move(0);
+}
+
+void initialize() {
+    PROSLogger::Manager::setLevel(PROSLogger::LogLevel::DEBUG);
+
+    // Lift up
+    buttons.bind(pros::E_CONTROLLER_DIGITAL_R1)
+        .setCategory("Lift")
+        .onPress(up)
+        .onRelease(stop);
+
+    // Lift Toggle up
+    buttons.bind(pros::E_CONTROLLER_DIGITAL_R1, pros::E_CONTROLLER_DIGITAL_A)
+        .setCategory("Lift")
+        .onPress(up);
+
+    // Lift down
+    buttons.bind(pros::E_CONTROLLER_DIGITAL_R2)
+        .setCategory("Lift")
+        .onPress(down)
+        .onRelease(stop);
+
+    // Lift Toggle down
+    buttons.bind(pros::E_CONTROLLER_DIGITAL_R2, pros::E_CONTROLLER_DIGITAL_A)
+        .setCategory("Lift")
+        .onPress(up);
 }
 
 void opcontrol() {
